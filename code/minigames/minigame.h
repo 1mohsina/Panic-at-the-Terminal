@@ -16,19 +16,37 @@ using namespace std;
 
 class minigame
 {
-    protected:
-    int attempts;
-    double elapsedTime;
-    bool solved;
 
 private:
-    using clock = std::chrono::high_resolution_clock;
-    Clock::time_point timeRunning;
+    using Clock = chrono::steady_clock;
+    Clock::time_point visitStart;
+    bool timeRunning;
+
+
+protected:
+    int attempts;
+    double timeElapsed;
+    bool solved;
 
     void startTimer()
     {
-
+        visitStart = Clock::now();
+        timeRunning = true;
     }
+
+    void stopTimer()
+    {
+        if (!timeRunning) return;
+        timeElapsed += chrono::duration<double>(Clock::now() - visitStart).count();
+        timeRunning = false;
+    }
+
+    void clearScreen()
+    {
+        cout << "\033[2J\033[1;1H" << flush;
+    }
+
+
 
 };
 
