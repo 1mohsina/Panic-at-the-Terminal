@@ -1,0 +1,26 @@
+MAZE|Architecture that has no interest in letting you walk a straight line
+COMPASS|A pocket-sized traveler who refuses to look anywhere but north
+RIDDLE|A playful knot of words waiting patiently for a clever mind to untie it
+MAP|A folded world where mountains fit inside your palm
+TRAIL|A quiet path written in dust and erased by the wind
+SHADOW|A dark twin who stretches at sunset and vanishes at noon
+ECHO|A voice that waits for you to speak first before answering
+BEACON|A steady light cutting through the fog to show that safety is near
+SHELTER|Four walls that strike a truce between you and the storm
+CLUE|A breadcrumb left behind by a secret that wants to be found
+MYSTERY|An unanswered question waiting for a curious explorer to uncover the truth
+SCROLL|A rolled-up whisper carrying voices from centuries ago
+PUZZLE|A scattered picture asking a sharp mind to make it whole again
+KEY|A small piece of shaped metal that teaches stubborn doors to open
+HINT|A gentle nudge in the right direction when the path feels unclear
+LANTERN|A quiet promise that you will not lose your way in the dark
+CIPHER|An alphabet wearing a disguise
+EXIT|The sweetest four letters at the end of a maze
+SECRET|A quiet piece of knowledge saved only for those who look closely
+LOCK|A mechanical guard that only steps aside for the right shape
+TORCH|A wooden staff carrying a small flame to push the shadows back
+TUNNEL|A hidden road carved straight through solid stone
+SOLVE|The satisfying click when a stubborn problem finally gives way
+CHAMBER|A quiet stone room waiting at the heart of the labyrinth
+SURVIVE|Finding your way through every challenge the maze puts in your path
+RESCUE|The moment a long search finally meets a warm welcome
