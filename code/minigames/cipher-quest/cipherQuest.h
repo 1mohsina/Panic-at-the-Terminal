@@ -86,7 +86,7 @@ private:
         plainText = words[randomIndex];
         hint = hints[randomIndex];
 
-        int shift = 3 + (rand() % 4);
+        int shift = 4 + (rand() % 3);
         cipherText = plainText;
 
 
