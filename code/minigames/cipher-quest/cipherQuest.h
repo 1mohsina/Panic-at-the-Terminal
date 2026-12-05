@@ -92,7 +92,7 @@ private:
 
         for (int i = 0; i < cipherText.length(); i++)
         {
-            cipherText[i] = 'A' + (cipherText[i] - 'A' - shift + 26) % 26;
+            cipherText[i] = 'A' + (cipherText[i] - 'A' + shift) % 26;
         }
     }
 
