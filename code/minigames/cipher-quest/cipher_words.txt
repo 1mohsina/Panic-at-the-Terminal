@@ -1,7 +1,6 @@
 MAZE|a building project where the architect's goal is your confusion.
 LOOP|going nowhere, but thoroughly.
 FEAR|an alarm that never checks whether the fire is real.
-LOCK|a tiny metal bouncer with strict opinions about who gets in.
 PANIC|the official soundtrack of a timer under ten seconds.
 TORCH|portable daylight with a short attention span.
 VAULT|a fancy box with trust issues.
@@ -9,3 +8,13 @@ GHOST|a tenant who died but kept the lease.
 RETRY|the optimist's favorite button.
 PUZZLE|a picture that was broken on purpose.
 BEACON|a lamp with a rescue complex.
+ALARM|an electronic scream with no manners.
+LOCK|a tiny metal bouncer with strict opinions about who gets in.
+BEWARE|a sign's polite way of saying you've been warned.
+TUNNEL|hallway that forgot to include windows.
+CLOCK|a wall decoration that judges you every second.
+CIPHER|a message that thinks being understood is overrated.
+SKULL|the one face that never changes its expression.
+LOST|knowing exactly where you are, except where that is.
+WOUND|a souvenir from a particularly bad decision.
+
