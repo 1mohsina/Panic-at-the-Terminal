@@ -97,7 +97,7 @@ private:
     }
 
 public:
-    cipherQuest(string wordFilePath = "cipher_words.txt") : minigame()
+    cipherQuest(string wordFilePath = "code/minigames/cipher-quest/cipher_words.txt") : minigame()
     {
         loadWord(wordFilePath);
     }
