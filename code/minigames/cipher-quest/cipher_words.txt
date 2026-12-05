@@ -17,4 +17,6 @@ CIPHER|a message that thinks being understood is overrated.
 SKULL|the one face that never changes its expression.
 LOST|knowing exactly where you are, except where that is.
 WOUND|a souvenir from a particularly bad decision.
+SHADOW|determined stalker until things get truly dark.
+POISON|a beverage with terrible customer reviews.
 
