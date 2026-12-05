@@ -41,12 +41,73 @@ protected:
         timeRunning = false;
     }
 
-    void clearScreen()
+    static void clearScreen()
     {
         cout << "\033[2J\033[1;1H" << flush;
     }
 
 
+    void waitForInput(const string &input = "Press Enter to continue") const
+    {
+        cout << input << flush;
+        string ignoreThisInput;
+        getline(cin, ignoreThisInput);
+
+    }
+
+    static string trim(string &input)
+    {
+        while (!input.empty() && isspace(input.front()))
+        {
+            input.erase(0,1);
+        }
+
+        while (!input.empty() && isspace(input.back()))
+        {
+            input.pop_back();
+        }
+
+        return input;
+    }
+
+
+    static string normalizeInput(string &input)
+    {
+        string cleaned = trim(input);
+        for (int i = 0; i < cleaned.length(); i++)
+        {
+            cleaned[i] = toupper(cleaned[i]);
+        }
+
+        return cleaned;
+    }
+
+    bool isExitCommand(string input) const {
+        return normalizeInput(input) == "/EXIT";
+    }
+
+public:
+    minigame()
+    {
+        timeRunning = false;
+        attempts = 0;
+        timeElapsed = 0.0;
+        solved = false;
+
+    }
+
+
+    virtual ~minigame() {}
+
+    virtual bool play() = 0;
+    virtual bool checkAnswer(string input) = 0;
+    virtual string getTitle() const = 0;
+
+
+
+    int getAttempts() const { return attempts; }
+    double getTimeElapsed() const { return timeElapsed; }
+    bool getSolved() const { return solved; }
 
 };
 

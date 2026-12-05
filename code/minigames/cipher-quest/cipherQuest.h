@@ -1,0 +1,105 @@
+//
+// Created by mohsi on 12/01/2026.
+//
+
+#ifndef PANIC_AT_THE_TERMINAL_CIPHER_QUEST_H
+#define PANIC_AT_THE_TERMINAL_CIPHER_QUEST_H
+
+
+#pragma once
+
+
+#include "../minigame.h"
+#include <cstdlib>
+#include <ctime>
+#include <fstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+class cipherQuest : public minigame
+{
+private:
+    string plainText;
+    string cipherText;
+    string hint;
+
+
+    bool lettersOnly (string text)
+    {
+        if (text.empty()) return false;
+
+        for (int i = 0; i < text.length(); i++)
+        {
+            if (text[i] < 'A' || text[i] > 'Z') return false;
+        }
+
+        return true;
+    }
+
+    string spaced(string text)
+    {
+        string spacedText = "";
+
+        for (int i = 0; i < text.length(); i++)
+        {
+            if (i > 0) spacedText += " ";
+            spacedText += text[i];
+        }
+
+        return spacedText;
+    }
+
+    void loadWord(string wordFilePath)
+    {
+        ifstream file(wordFilePath);
+
+
+        vector<string> words;
+        vector<string> hints;
+        string line;
+
+        while (getline(file, line))
+        {
+            int barIndex = line.find('|');
+            if (barIndex == -1) continue;
+
+            string word = normalizeInput(line.substr(0, barIndex));
+            string wordHint = trim(line.substr(0, barIndex));
+
+            if (lettersOnly(word) && !wordHint.empty())
+            {
+                words.push_back(word);
+                hints.push_back(wordHint);
+            }
+        }
+
+
+        srand(time(0));
+        int randomIndex = rand() % words.size();
+        plainText = words[randomIndex];
+        hint = hints[randomIndex];
+
+        int shift = 3 + (rand() % 4);
+        cipherText = plainText;
+
+
+        for (int i = 0; i < cipherText.length(); i++)
+        {
+            cipherText[i] = 'A' + (cipherText[i] - 'A' + shift);
+        }
+    }
+
+public:
+    cipherQuest(string wordFilePath = "cipher_words.txt") : minigame()
+    {
+        loadWord(wordFilePath);
+    }
+
+    string getTitle() const override { return "Cipher Quest"; }
+    bool checkAnswer(string input) override { return normalizeInput(input) == "EXIT"; }
+    bool play();
+
+
+};
+#endif //PANIC_AT_THE_TERMINAL_CIPHER_QUEST_H
