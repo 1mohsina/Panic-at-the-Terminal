@@ -25,7 +25,7 @@ private:
     string hint;
 
 
-    bool lettersOnly (string text)
+    static bool lettersOnly (string text)
     {
         if (text.empty()) return false;
 
@@ -37,13 +37,13 @@ private:
         return true;
     }
 
-    string spaced(string text)
+    static string spaced(string text)
     {
-        string spacedText = "";
+        string spacedText;
 
         for (int i = 0; i < text.length(); i++)
         {
-            if (i > 0) spacedText += " ";
+            if (i > 0) spacedText += ' ';
             spacedText += text[i];
         }
 
@@ -92,19 +92,19 @@ private:
 
         for (int i = 0; i < cipherText.length(); i++)
         {
-            cipherText[i] = 'A' + (cipherText[i] - 'A' + shift);
+            cipherText[i] = 'A' + (cipherText[i] - 'A' + shift) % 26;
         }
     }
 
 public:
     cipherQuest(string wordFilePath = "code/minigames/cipher-quest/cipher_words.txt") : minigame()
     {
-        loadWord(wordFilePath);
+        loadWord(std::move(wordFilePath));
     }
 
     string getTitle() const override { return "Cipher Quest"; }
     bool checkAnswer(string input) override {
-        return normalizeInput(input) == "EXIT";
+        return normalizeInput(input) == plainText;
     }
     bool play();
 

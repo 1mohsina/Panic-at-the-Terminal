@@ -47,7 +47,7 @@ protected:
     }
 
 
-    void waitForInput(const string &input = "Press Enter to continue") const
+    static void waitForInput(const string &input = "Press Enter to continue")
     {
         cout << input << flush;
         string ignoreThisInput;
@@ -82,7 +82,8 @@ protected:
         return cleaned;
     }
 
-    bool isExitCommand(string input) const {
+    [[nodiscard]] static bool isExitCommand(string input)
+    {
         return normalizeInput(input) == "/EXIT";
     }
 
@@ -97,7 +98,7 @@ public:
     }
 
 
-    virtual ~minigame() {}
+    virtual ~minigame() = default;
 
     virtual bool play() = 0;
     virtual bool checkAnswer(string input) = 0;
