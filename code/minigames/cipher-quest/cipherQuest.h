@@ -54,6 +54,9 @@ private:
     {
         ifstream file(wordFilePath);
 
+        if (!file.is_open())
+            throw runtime_error("Unable to open cipher words file.");
+
 
         vector<string> words;
         vector<string> hints;
@@ -64,8 +67,11 @@ private:
             int barIndex = line.find('|');
             if (barIndex == -1) continue;
 
-            string word = normalizeInput(line.substr(0, barIndex));
-            string wordHint = trim(line.substr(0, barIndex));
+            string rawWord = line.substr(0, barIndex);
+            string rawHint = line.substr(barIndex + 1);
+
+            string word = normalizeInput(rawWord);
+            string wordHint = trim(rawHint);
 
             if (lettersOnly(word) && !wordHint.empty())
             {
@@ -97,7 +103,9 @@ public:
     }
 
     string getTitle() const override { return "Cipher Quest"; }
-    bool checkAnswer(string input) override { return normalizeInput(input) == "EXIT"; }
+    bool checkAnswer(string input) override {
+        return normalizeInput(input) == "EXIT";
+    }
     bool play();
 
 

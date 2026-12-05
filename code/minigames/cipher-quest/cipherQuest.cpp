@@ -24,7 +24,7 @@ bool cipherQuest::play()
     cout << "==================================================\n";
     cout << "Every letter was moved forward along the alphabet\n";
     cout << "by a secret number of steps. Decode the word.\n\n";
-    cout << "  Encrypted word : " << spaced() << "\n";
+    cout << "  Encrypted word : " << spaced(cipherText) << "\n";
     cout << "  Hint           : " << hint << "\n\n";
     cout << "Attempts so far: " << attempts << "\n";
     cout << "Type /exit to return to the maze.\n";
@@ -53,7 +53,7 @@ bool cipherQuest::play()
         if (checkAnswer(line)) {
             solved = true;
             stopTimer();
-            cout << "\nCorrect! The word was " << plaintext << ".\n";
+            cout << "\nCorrect! The word was " << plainText << ".\n";
             cout << "Room time: "  << timeElapsed<< " s, attempts: " << attempts << "\n";
             waitForEnter("Press Enter to return to the maze...");
             return true;
