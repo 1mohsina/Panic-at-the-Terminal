@@ -12,6 +12,8 @@ namespace
     const int rowChange[4] = {-1,1,0,0};
     const int colChange[4] = {0,0,-1,1};
 
+    const char* SOLID_BLOCK = "\xE2\x96\x88\xE2\x96\x88";
+
     const char* stateColor(int state)
     {
         if (state==ROOM_UNLOCKED)
@@ -54,10 +56,10 @@ namespace
 
     void maze::placeRooms()
 {
-    static const int top[ROOM_COUNT]={12,0,16,0,0,24,24,24,8};
-    static const int left[ROOM_COUNT]={0,12,24,0,24,0,12,24,24};
-    static const int doorY[ROOM_COUNT]={15,6,19,6,6,24,24,24,11};
-    static const int doorX[ROOM_COUNT]={10,17,24,5,29,5,17,29,24};
+    static const int top[ROOM_COUNT]   = {12,  0, 18,  0,  0, 26, 26, 26,  8};
+    static const int left[ROOM_COUNT]  = { 0, 14, 28,  0, 28,  0, 14, 28, 28};
+    static const int doorY[ROOM_COUNT] = {14,  4, 20,  4,  4, 26, 26, 26, 10};
+    static const int doorX[ROOM_COUNT] = { 6, 17, 28,  3, 31,  3, 17, 31, 28};
 
     bool mirror=(rand()%2==1);
 
@@ -92,7 +94,7 @@ namespace
     grid[y][x]=' ';
 
     int order[4] ={0,1,2,3};
-    for (int i=3;i>=0;i--)
+    for (int i=3;i>0;i--)
     {
         int j=rand()%(i+1);
         int temp=order[i];
@@ -151,13 +153,17 @@ namespace
                     int id=cellRoom[i][j];
                     if (grid[i][j]=='#')
                     {
-                        cout << stateColor(roomState[id]) << "##\033[0m";
+                        cout << stateColor(roomState[id]) << SOLID_BLOCK << "\033[0m";
                     }
-                    else if (i==roomTop[id]+3 && j>=roomLeft[id]+4 && j<=roomLeft[id]+6)
+                    else if (i == roomTop[id] + 2 && j >= roomLeft[id] + 2 && j <= roomLeft[id] + 4)
                     {
-                        char label[7]={'R','O','O','M',' ',(char)('1' + id), '\0'};
-                        int pos=(j-(roomLeft[id]+4))*2;
+                        char label[7]={'R','O','O','M',' ',(char)('1'+id),'\0'};
+                        int pos=(j-(roomLeft[id]+2))*2;
                         cout << stateColor(roomState[id]) << label[pos] << label[pos+1] << "\033[0m";
+                    }
+                    else if (i==roomTop[id] + 2 && (j==roomLeft[id] + 2 || j==roomLeft[id] + 3 || j==roomLeft[id] + 4))
+                    {
+
                     }
                     else
                     {
@@ -166,7 +172,7 @@ namespace
                 }
                 else if (grid[i][j]=='#')
                 {
-                    cout << "##";
+                    cout << SOLID_BLOCK;
                 }
                 else
                 {
@@ -193,3 +199,4 @@ namespace
     {
         roomState[id]=state;
     }
+
