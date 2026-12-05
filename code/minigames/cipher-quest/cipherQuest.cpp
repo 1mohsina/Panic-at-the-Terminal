@@ -44,7 +44,7 @@ bool cipherQuest::play()
         if (isExitCommand(line)) {
             stopTimer();
             cout << "\nReturning to the maze. Your attempts and time are saved.\n";
-            waitForEnter("Press Enter to continue...");
+            waitForInput("Press Enter to continue...");
             return false;
         }
 
@@ -55,7 +55,7 @@ bool cipherQuest::play()
             stopTimer();
             cout << "\nCorrect! The word was " << plainText << ".\n";
             cout << "Room time: "  << timeElapsed<< " s, attempts: " << attempts << "\n";
-            waitForEnter("Press Enter to return to the maze...");
+            waitForInput("Press Enter to return to the maze...");
             return true;
         }
 
