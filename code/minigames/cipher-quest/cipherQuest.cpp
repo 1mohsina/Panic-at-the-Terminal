@@ -23,7 +23,7 @@ bool cipherQuest::play()
     cout << "               " << getTitle() << "\n";
     cout << "==================================================\n";
     cout << "Every letter was moved forward along the alphabet\n";
-    cout << "by a secret number of steps. Decode the word.\n\n";
+    cout << "by a secret number of steps (4 to 6) \nDecode the word.\n\n";
     cout << "  Encrypted word : " << spaced(cipherText) << "\n";
     cout << "  Hint           : " << hint << "\n\n";
     cout << "Attempts so far: " << attempts << "\n";
