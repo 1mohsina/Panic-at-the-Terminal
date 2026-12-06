@@ -60,6 +60,7 @@ brain
 brand
 bread
 break
+bride
 brief
 bring
 broad
@@ -83,6 +84,7 @@ chess
 chest
 chief
 child
+cider
 claim
 clash
 class
@@ -100,6 +102,7 @@ court
 cover
 crack
 craft
+crane
 crazy
 cream
 creek
@@ -113,6 +116,7 @@ dance
 death
 decay
 delay
+delta
 dense
 depot
 depth
@@ -165,6 +169,7 @@ floor
 flute
 focus
 force
+forge
 found
 frank
 fresh
@@ -321,6 +326,7 @@ slide
 small
 smart
 smile
+smoke
 solid
 solve
 sound
