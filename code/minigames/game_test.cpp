@@ -1,5 +1,6 @@
 #include <iostream>
-#include "cipherQuest.h"
+#include "cipher-quest/cipherQuest.h"
+#include "wordle/wordle.h"
 using namespace std;
 
 
