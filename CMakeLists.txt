@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.20)
-project(PanicAtTheTerminal LANGUAGES CXX)
+project(PanicAtTheTerminal)
 
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(PanicAtTheTerminal
-        code/src/main.cpp
+add_executable(CipherQuestTest
+        code/minigames/game_test.cpp
+        code/minigames/cipher-quest/cipherQuest.cpp
+        code/minigames/wordle/wordle.cpp
+        code/minigames/anagram/anagramGame.cpp
 )
